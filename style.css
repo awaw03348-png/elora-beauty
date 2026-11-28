@@ -1,0 +1,1822 @@
+
+/* =========================================
+   ELORA BEAUTY
+   DESIGN LUXUEUX - PARTIE 1
+========================================= */
+
+
+/* 1. VARIABLES ET COULEURS */
+
+:root {
+    --ivory: #F5EFE7;
+    --beige: #D8C2A8;
+    --chocolate: #30231F;
+    --champagne: #B99A6B;
+    --white: #FFFFFF;
+    --soft-white: #FCFAF7;
+    --text: #57483F;
+    --muted: #8A7A70;
+
+    --font-title: "Cormorant Garamond", serif;
+    --font-body: "DM Sans", sans-serif;
+
+    --transition: all 0.4s ease;
+}
+
+
+/* 2. RÉINITIALISATION */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--soft-white);
+    color: var(--chocolate);
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--champagne);
+    color: var(--white);
+}
+
+
+/* 3. ANIMATIONS GÉNÉRALES */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slowZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes scrollMove {
+    0%, 100% {
+        transform: scaleY(0.5);
+        transform-origin: top;
+    }
+
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+}
+
+@keyframes softFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* 4. BARRE D'ANNONCE */
+
+.announcement-bar {
+    min-height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 15px;
+    background: var(--chocolate);
+    color: var(--white);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.announcement-bar p {
+    animation: fadeIn 1s ease both;
+}
+
+
+/* 5. EN-TÊTE */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(252, 250, 247, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(185, 154, 107, 0.15);
+}
+
+.header-container {
+    max-width: 1450px;
+    min-height: 85px;
+    margin: auto;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+
+/* LOGO */
+
+.logo,
+.footer-logo {
+    font-family: var(--font-title);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--champagne);
+}
+
+
+/* NAVIGATION */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.nav-link {
+    position: relative;
+    padding: 10px 0;
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 1px;
+    background: var(--champagne);
+    transition: width 0.35s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--champagne);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+
+/* BOUTONS DE L'EN-TÊTE */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-button {
+    position: relative;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--chocolate);
+    font-size: 23px;
+    transition: var(--transition);
+}
+
+.icon-button:hover {
+    color: var(--champagne);
+    transform: translateY(-3px);
+}
+
+.icon-counter {
+    position: absolute;
+    top: -2px;
+    right: -5px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--champagne);
+    color: var(--white);
+    font-size: 9px;
+}
+
+.mobile-menu-button {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--chocolate);
+    font-size: 25px;
+}
+
+
+/* RECHERCHE */
+
+.search-container {
+    display: none;
+    padding: 20px 6%;
+    border-top: 1px solid #eee5dc;
+    animation: fadeDown 0.35s ease;
+}
+
+.search-container.active {
+    display: block;
+}
+
+.search-box {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--beige);
+    outline: none;
+    background: var(--white);
+}
+
+.search-box input:focus {
+    border-color: var(--champagne);
+}
+
+.search-box button {
+    padding: 0 25px;
+    border: none;
+    background: var(--chocolate);
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.search-box button:hover {
+    background: var(--champagne);
+}
+
+
+/* 6. GRANDE SECTION D'ACCUEIL */
+
+.hero-section {
+    position: relative;
+    min-height: 680px;
+    height: 82vh;
+    max-height: 850px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--ivory);
+    isolation: isolate;
+}
+
+
+/* VIDÉO ET IMAGE */
+
+
+.hero-video,
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-image {
+    z-index: -3;
+    background-image: url("images/accueil-elora.png");
+    background-size: cover;
+    background-position: center;
+    animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+.hero-video {
+    z-index: -2;
+}
+
+
+/* VOILE DE PROTECTION */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(28, 20, 17, 0.68) 0%,
+        rgba(28, 20, 17, 0.38) 48%,
+        rgba(28, 20, 17, 0.05) 100%
+    );
+}
+
+
+/* TEXTE D'ACCUEIL */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 60px 9%;
+    color: var(--white);
+}
+
+.hero-eyebrow {
+    margin-bottom: 25px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    animation: fadeUp 1s 0.2s both;
+}
+
+.hero-content h1 {
+    max-width: 650px;
+    font-family: var(--font-title);
+    font-size: clamp(55px, 7vw, 100px);
+    font-weight: 400;
+    line-height: 0.98;
+    animation: fadeUp 1s 0.4s both;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #E8D2B6;
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 440px;
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.9);
+    animation: fadeUp 1s 0.6s both;
+}
+
+
+/* BOUTON PRINCIPAL */
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+    padding: 17px 27px;
+    background: var(--champagne);
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    animation: fadeUp 1s 0.8s both;
+}
+
+.primary-button span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.primary-button:hover {
+    background: var(--white);
+    color: var(--chocolate);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.primary-button:hover span {
+    transform: translateX(5px);
+}
+
+
+/* INDICATION DE DÉFILEMENT */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 35px;
+    background: var(--white);
+    animation: scrollMove 1.5s ease-in-out infinite;
+}
+
+
+/* 7. INTRODUCTION DE LA MARQUE */
+
+.brand-introduction {
+    max-width: 900px;
+    margin: auto;
+    padding: 115px 25px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    margin-bottom: 18px;
+    color: var(--champagne);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.brand-introduction h2,
+.section-heading h2 {
+    font-family: var(--font-title);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.brand-introduction h2 span {
+    display: block;
+    color: var(--champagne);
+    font-style: italic;
+}
+
+.brand-introduction > p:last-child {
+    max-width: 650px;
+    margin: 25px auto 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* 8. TITRES DES SECTIONS */
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.section-heading > p:last-child {
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* 9. COLLECTIONS */
+
+.collections-section {
+    padding: 80px 6% 110px;
+    background: var(--ivory);
+}
+
+.category-grid {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category-card {
+    position: relative;
+    min-height: 440px;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(25, 18, 15, 0.7),
+        transparent 65%
+    );
+}
+
+.category-overlay {
+    position: absolute;
+    z-index: 2;
+    left: 30px;
+    right: 20px;
+    bottom: 35px;
+    color: var(--white);
+}
+
+.category-overlay p {
+    margin-bottom: 8px;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.category-overlay h3 {
+    font-family: var(--font-title);
+    font-size: 43px;
+    font-weight: 400;
+}
+
+.category-overlay span {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-overlay span {
+    transform: translateX(7px);
+}
+
+
+/* 10. SECTIONS PRODUITS */
+
+.products-section {
+    padding: 110px 6%;
+}
+
+.product-grid {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.product-card {
+    min-width: 0;
+    background: var(--white);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 45px rgba(48, 35, 31, 0.09);
+}
+
+.product-image {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+    background: var(--ivory);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.07);
+}
+
+
+/* ÉTIQUETTES PRODUITS */
+
+.product-tag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 8px 12px;
+    background: var(--champagne);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* BOUTON FAVORIS */
+
+.favorite-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--chocolate);
+    font-size: 22px;
+    transition: var(--transition);
+}
+
+.favorite-button:hover,
+.favorite-button.active {
+    background: var(--chocolate);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+
+/* INFORMATIONS PRODUITS */
+
+.product-info {
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.product-category {
+    margin-bottom: 8px;
+    color: var(--champagne);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.product-info h3 {
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.product-price {
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.add-to-cart {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid var(--chocolate);
+    background: transparent;
+    color: var(--chocolate);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.add-to-cart:hover {
+    background: var(--chocolate);
+    color: var(--white);
+}
+
+/* =========================================
+   ELORA BEAUTY
+   DESIGN LUXUEUX - PARTIE 2
+========================================= */
+
+
+/* 11. BANNIÈRE BEAUTÉ */
+
+.beauty-banner {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--ivory);
+}
+
+.beauty-banner > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.beauty-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(35, 25, 21, 0.78),
+        rgba(35, 25, 21, 0.35),
+        rgba(35, 25, 21, 0.05)
+    );
+}
+
+.beauty-banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding: 90px 8%;
+    color: var(--white);
+    animation: fadeUp 1s ease both;
+}
+
+.beauty-banner-content h2 {
+    max-width: 500px;
+    font-family: var(--font-title);
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.beauty-banner-content > p:not(.section-eyebrow) {
+    max-width: 420px;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* BOUTON SECONDAIRE */
+
+.secondary-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 16px 25px;
+    border: 1px solid var(--white);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.secondary-button:hover {
+    background: var(--white);
+    color: var(--chocolate);
+    transform: translateY(-4px);
+}
+
+
+/* 12. NOUVEAUTÉS */
+
+.new-arrivals {
+    min-height: 580px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--ivory);
+}
+
+.new-arrivals-image {
+    min-height: 580px;
+    overflow: hidden;
+}
+
+.new-arrivals-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 580px;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.new-arrivals:hover .new-arrivals-image img {
+    transform: scale(1.04);
+}
+
+.new-arrivals-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 70px 12%;
+}
+
+.new-arrivals-content h2 {
+    font-family: var(--font-title);
+    font-size: clamp(45px, 5vw, 68px);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.new-arrivals-content h2 span {
+    display: block;
+    color: var(--champagne);
+    font-style: italic;
+}
+
+.new-arrivals-content > p:not(.section-eyebrow) {
+    max-width: 400px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* 13. VALEURS DE LA MARQUE */
+
+.brand-values {
+    padding: 110px 7%;
+    background: var(--soft-white);
+}
+
+.values-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.value-card {
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(185, 154, 107, 0.25);
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.value-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(48, 35, 31, 0.07);
+    border-color: var(--champagne);
+}
+
+.value-icon {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--champagne);
+    font-size: 32px;
+    animation: softFloat 4s ease-in-out infinite;
+}
+
+.value-card h3 {
+    font-family: var(--font-title);
+    font-size: 29px;
+    font-weight: 500;
+}
+
+.value-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* 14. NEWSLETTER */
+
+.newsletter-section {
+    padding: 100px 20px;
+    background: var(--ivory);
+    text-align: center;
+}
+
+.newsletter-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.newsletter-content h2 {
+    font-family: var(--font-title);
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 400;
+}
+
+.newsletter-content > p:not(.section-eyebrow) {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.newsletter-form {
+    max-width: 550px;
+    margin: 35px auto 0;
+    display: flex;
+    border-bottom: 1px solid var(--champagne);
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--chocolate);
+    font-size: 12px;
+}
+
+.newsletter-form input::placeholder {
+    color: var(--muted);
+}
+
+.newsletter-form button {
+    padding: 0 22px;
+    border: none;
+    background: var(--chocolate);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.newsletter-form button:hover {
+    background: var(--champagne);
+}
+
+.newsletter-message {
+    min-height: 20px;
+    margin-top: 15px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+
+/* 15. FOND DES PANNEAUX */
+
+.panel-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(25, 18, 15, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.panel-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* 16. PANNEAUX PANIER ET FAVORIS */
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1200;
+    width: min(440px, 100%);
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--soft-white);
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.08);
+    transform: translateX(105%);
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.side-panel.active {
+    transform: translateX(0);
+}
+
+.panel-header {
+    min-height: 85px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e9dfd5;
+}
+
+.panel-header h2 {
+    font-family: var(--font-title);
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.panel-close {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    color: var(--chocolate);
+    font-size: 30px;
+    transition: var(--transition);
+}
+
+.panel-close:hover {
+    color: var(--champagne);
+    transform: rotate(90deg);
+}
+
+.panel-content {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.empty-message {
+    padding: 50px 10px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* 17. RÉSUMÉ DU PANIER */
+
+.cart-summary {
+    padding: 25px;
+    border-top: 1px solid #e9dfd5;
+    background: var(--white);
+}
+
+.cart-total {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.cart-total strong {
+    color: var(--chocolate);
+    font-size: 16px;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    background: var(--chocolate);
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.checkout-button:hover {
+    background: var(--champagne);
+}
+
+.cart-summary > p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* 18. ARTICLES DU PANIER ET FAVORIS */
+
+.cart-item,
+.favorite-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee5dc;
+}
+
+.cart-item img,
+.favorite-item img {
+    width: 75px;
+    height: 85px;
+    object-fit: cover;
+    background: var(--ivory);
+}
+
+.cart-item-info,
+.favorite-item-info {
+    flex: 1;
+}
+
+.cart-item-info h3,
+.favorite-item-info h3 {
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.cart-item-info p,
+.favorite-item-info p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.remove-item {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 19px;
+    transition: var(--transition);
+}
+
+.remove-item:hover {
+    color: #A33B36;
+}
+
+
+/* 19. NOTIFICATIONS */
+
+.toast-message {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1500;
+    max-width: calc(100% - 50px);
+    padding: 15px 22px;
+    background: var(--chocolate);
+    color: var(--white);
+    font-size: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.toast-message.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* 20. PIED DE PAGE */
+
+.site-footer {
+    padding: 75px 7% 25px;
+    background: var(--chocolate);
+    color: var(--white);
+}
+
+.footer-main {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 45px;
+}
+
+.footer-logo {
+    display: inline-block;
+    color: var(--white);
+    font-size: 27px;
+}
+
+.footer-brand > p {
+    max-width: 260px;
+    margin-top: 17px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+    color: var(--champagne);
+    font-family: var(--font-title);
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.footer-column a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    transition: var(--transition);
+}
+
+.footer-column a:hover {
+    color: var(--champagne);
+    transform: translateX(4px);
+}
+
+
+/* BAS DE PAGE */
+
+.footer-bottom {
+    max-width: 1350px;
+    margin: 65px auto 0;
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   ELORA BEAUTY
+   DESIGN RESPONSIVE - PARTIE 3
+========================================= */
+
+
+/* 21. TABLETTES */
+
+@media (max-width: 1050px) {
+
+    .header-container {
+        padding: 0 4%;
+        gap: 20px;
+    }
+
+    .main-navigation {
+        gap: 18px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .hero-section {
+        min-height: 600px;
+    }
+
+    .category-card,
+    .category-card img {
+        min-height: 360px;
+    }
+
+    .product-image {
+        height: 320px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 45px;
+    }
+
+}
+
+
+/* 22. PETITES TABLETTES */
+
+@media (max-width: 800px) {
+
+    .header-container {
+        min-height: 75px;
+        flex-wrap: wrap;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 6% 25px;
+        background: var(--soft-white);
+        border-top: 1px solid #eee5dc;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .main-navigation.active {
+        display: flex;
+        animation: fadeDown 0.35s ease;
+    }
+
+    .nav-link {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee5dc;
+        font-size: 13px;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: block;
+    }
+
+    .hero-section {
+        height: 75vh;
+        min-height: 560px;
+    }
+
+    .hero-content {
+        padding: 50px 7%;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .new-arrivals {
+        grid-template-columns: 1fr;
+    }
+
+    .new-arrivals-image,
+    .new-arrivals-image img {
+        min-height: 420px;
+        max-height: 500px;
+    }
+
+    .new-arrivals-content {
+        padding: 70px 8%;
+    }
+
+    .values-grid {
+        gap: 15px;
+    }
+
+    .value-card {
+        padding: 30px 15px;
+    }
+
+}
+
+
+/* 23. TÉLÉPHONES */
+
+@media (max-width: 600px) {
+
+    .announcement-bar {
+        min-height: 32px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .header-container {
+        min-height: 68px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .icon-button {
+        width: 29px;
+        height: 32px;
+        font-size: 20px;
+    }
+
+    .mobile-menu-button {
+        font-size: 22px;
+    }
+
+    .search-container {
+        padding: 15px 5%;
+    }
+
+    .search-box {
+        gap: 5px;
+    }
+
+    .search-box input {
+        padding: 12px 9px;
+        font-size: 11px;
+    }
+
+    .search-box button {
+        padding: 0 12px;
+        font-size: 10px;
+    }
+
+
+    /* ACCUEIL */
+
+    .hero-section {
+        height: 72vh;
+        min-height: 520px;
+        max-height: 720px;
+    }
+
+    .hero-image {
+        background-position: 60% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(28, 20, 17, 0.68),
+            rgba(28, 20, 17, 0.25)
+        );
+    }
+
+    .hero-content {
+        padding: 45px 7%;
+    }
+
+    .hero-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 13vw, 68px);
+    }
+
+    .hero-description {
+        max-width: 330px;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .primary-button {
+        margin-top: 25px;
+        padding: 15px 19px;
+        gap: 15px;
+        font-size: 9px;
+    }
+
+    .scroll-indicator {
+        bottom: 20px;
+        font-size: 8px;
+    }
+
+
+    /* INTRODUCTION */
+
+    .brand-introduction {
+        padding: 75px 7%;
+    }
+
+    .brand-introduction h2 {
+        font-size: 38px;
+    }
+
+    .brand-introduction > p:last-child {
+        font-size: 12px;
+    }
+
+
+    /* COLLECTIONS */
+
+    .collections-section,
+    .products-section {
+        padding: 75px 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 37px;
+    }
+
+    .section-heading > p:last-child {
+        font-size: 11px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .category-card,
+    .category-card img {
+        min-height: 370px;
+    }
+
+    .category-card:last-child {
+        grid-column: auto;
+    }
+
+    .category-overlay {
+        left: 22px;
+        bottom: 25px;
+    }
+
+    .category-overlay h3 {
+        font-size: 38px;
+    }
+
+
+    /* PRODUITS */
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+
+    .product-info {
+        padding: 17px 10px;
+    }
+
+    .product-info h3 {
+        font-size: 21px;
+    }
+
+    .product-price {
+        font-size: 11px;
+    }
+
+    .product-category {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .product-tag {
+        top: 9px;
+        left: 8px;
+        padding: 6px 7px;
+        font-size: 7px;
+    }
+
+    .favorite-button {
+        top: 8px;
+        right: 8px;
+        width: 31px;
+        height: 31px;
+        font-size: 18px;
+    }
+
+    .add-to-cart {
+        padding: 12px 5px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+
+    /* BANNIÈRE */
+
+    .beauty-banner {
+        min-height: 480px;
+    }
+
+    .beauty-banner-content {
+        padding: 65px 7%;
+    }
+
+    .beauty-banner-content h2 {
+        font-size: 46px;
+    }
+
+    .beauty-banner-content > p:not(.section-eyebrow) {
+        font-size: 11px;
+    }
+
+    .secondary-button {
+        padding: 14px 17px;
+        font-size: 9px;
+    }
+
+
+    /* NOUVEAUTÉS */
+
+    .new-arrivals-image,
+    .new-arrivals-image img {
+        min-height: 330px;
+    }
+
+    .new-arrivals-content {
+        padding: 60px 7%;
+    }
+
+    .new-arrivals-content h2 {
+        font-size: 48px;
+    }
+
+
+    /* VALEURS */
+
+    .brand-values {
+        padding: 75px 5%;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .value-card {
+        padding: 30px 20px;
+    }
+
+
+    /* NEWSLETTER */
+
+    .newsletter-section {
+        padding: 75px 6%;
+    }
+
+    .newsletter-content h2 {
+        font-size: 38px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        gap: 12px;
+        border-bottom: none;
+    }
+
+    .newsletter-form input {
+        width: 100%;
+        border-bottom: 1px solid var(--champagne);
+    }
+
+    .newsletter-form button {
+        min-height: 48px;
+    }
+
+
+    /* PIED DE PAGE */
+
+    .site-footer {
+        padding: 60px 7% 25px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-column h3 {
+        font-size: 20px;
+    }
+
+    .footer-column a {
+        font-size: 10px;
+    }
+
+    .footer-bottom {
+        margin-top: 45px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+}
+
+
+/* 24. TRÈS PETITS TÉLÉPHONES */
+
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .header-actions {
+        gap: 4px;
+    }
+
+    .product-image {
+        height: 195px;
+    }
+
+    .product-info h3 {
+        font-size: 18px;
+    }
+
+    .product-price {
+        font-size: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 46px;
+    }
+
+}
+
+
+/* 25. ACCESSIBILITÉ : RÉDUIRE LES ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+

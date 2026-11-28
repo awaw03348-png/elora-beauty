@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ELORA BEAUTY : découvrez notre univers de soins, de maquillage et de parfums. Révélez votre élégance.">
+
+    <meta name="theme-color" content="#f5efe7">
+
+    <title>ELORA BEAUTY | Révélez votre élégance</title>
+
+    <!-- POLICES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FEUILLE DE STYLE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BARRE D'ANNONCE -->
+    <div class="announcement-bar">
+        <p>
+            Bienvenue chez ELORA BEAUTY —
+            Révélez votre élégance.
+        </p>
+    </div>
+
+
+    <!-- EN-TÊTE -->
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <!-- LOGO -->
+            <a href="#accueil" class="logo">
+                ELORA <span>BEAUTY</span>
+            </a>
+
+
+            <!-- NAVIGATION -->
+            <nav class="main-navigation" id="main-navigation">
+
+                <a href="#accueil" class="nav-link active">
+                    Accueil
+                </a>
+
+                <a href="#soins" class="nav-link">
+                    Soins
+                </a>
+
+                <a href="#maquillage" class="nav-link">
+                    Maquillage
+                </a>
+
+                <a href="#parfums" class="nav-link">
+                    Parfums
+                </a>
+
+                <a href="#nouveautes" class="nav-link">
+                    Nouveautés
+                </a>
+
+            </nav>
+
+
+            <!-- BOUTONS DU MENU -->
+            <div class="header-actions">
+
+                <button
+                    class="icon-button"
+                    id="search-toggle"
+                    aria-label="Rechercher"
+                    type="button">
+                    ⌕
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="favorites-toggle"
+                    aria-label="Mes favoris"
+                    type="button">
+                    ♡
+                    <span class="icon-counter" id="favorites-count">0</span>
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="cart-toggle"
+                    aria-label="Mon panier"
+                    type="button">
+                    ♧
+                    <span class="icon-counter" id="cart-count">0</span>
+                </button>
+
+                <button
+                    class="mobile-menu-button"
+                    id="mobile-menu-toggle"
+                    aria-label="Ouvrir le menu"
+                    type="button">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECHERCHE -->
+        <div class="search-container" id="search-container">
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="Que recherchez-vous ?"
+                    aria-label="Rechercher un produit">
+
+                <button
+                    type="button"
+                    id="search-button">
+                    Rechercher
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+
+
+        <!-- GRANDE SECTION D'ACCUEIL -->
+        <section class="hero-section" id="accueil">
+
+            <!-- VIDÉO PUBLICITAIRE -->
+            <video
+                class="hero-video"
+                id="hero-video"
+                autoplay
+                muted
+                playsinline
+                loop
+                poster="images/accueil-elora.png">
+
+                <source
+                    src="images/video-elora.mp4"
+                    type="video/mp4">
+
+            </video>
+
+
+            <!-- IMAGE DE SECOURS -->
+            <div class="hero-image"></div>
+
+
+            <!-- VOILE DE PROTECTION -->
+            <div class="hero-overlay"></div>
+
+
+            <!-- TEXTE D'ACCUEIL -->
+            <div class="hero-content">
+
+                <p class="hero-eyebrow">
+                    BEAUTÉ • ÉLÉGANCE • RAFFINEMENT
+                </p>
+
+                <h1>
+                    Révélez votre
+                    <span>élégance.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Découvrez un univers où la beauté,
+                    le soin et le raffinement se rencontrent.
+                </p>
+
+                <a href="#collection" class="primary-button">
+                    Découvrir notre univers
+                    <span>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- INDICATION DE DÉFILEMENT -->
+            <div class="scroll-indicator">
+                <span>Découvrir</span>
+                <span class="scroll-line"></span>
+            </div>
+
+        </section>
+
+
+        <!-- PRÉSENTATION DE LA MARQUE -->
+        <section class="brand-introduction">
+
+            <p class="section-eyebrow">
+                BIENVENUE DANS NOTRE UNIVERS
+            </p>
+
+            <h2>
+                La beauté est un art.
+                <span>Votre élégance, une signature.</span>
+            </h2>
+
+            <p>
+                Chez ELORA BEAUTY, chaque détail célèbre
+                votre beauté. Découvrez une sélection
+                de soins, de maquillages et de parfums
+                pensés pour révéler votre personnalité.
+            </p>
+
+        </section>
+
+
+        <!-- COLLECTIONS -->
+        <section class="collections-section" id="collection">
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    EXPLOREZ NOS COLLECTIONS
+                </p>
+
+                <h2>
+                    Découvrez notre univers.
+                </h2>
+
+                <p>
+                    Des essentiels beauté sélectionnés
+                    pour accompagner chaque moment.
+                </p>
+
+            </div>
+
+
+            <!-- CATÉGORIES -->
+            <div class="category-grid">
+
+
+                <!-- CATÉGORIE SOINS -->
+                <a href="#soins" class="category-card">
+
+                    <img
+                        src="images/routine-soins.png"
+                        alt="Collection de soins pour la peau">
+
+                    <div class="category-overlay">
+
+                        <p>PRENDRE SOIN DE SOI</p>
+
+                        <h3>Soins</h3>
+
+                        <span>Découvrir →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- CATÉGORIE MAQUILLAGE -->
+                <a href="#maquillage" class="category-card">
+
+                    <img
+                        src="images/collection-maquillage.png"
+                        alt="Collection de maquillage">
+
+                    <div class="category-overlay">
+
+                        <p>EXPRIMER SA BEAUTÉ</p>
+
+                        <h3>Maquillage</h3>
+
+                        <span>Découvrir →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- CATÉGORIE PARFUMS -->
+                <a href="#parfums" class="category-card">
+
+                    <img
+                        src="images/collection-parfums.png"
+                        alt="Collection de parfums">
+
+                    <div class="category-overlay">
+
+                        <p>LAISSER SA SIGNATURE</p>
+
+                        <h3>Parfums</h3>
+
+                        <span>Découvrir →</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION SOINS -->
+        <section class="products-section" id="soins">
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">L'ART DU SOIN</p>
+
+                <h2>Prendre soin de votre peau.</h2>
+
+                <p>
+                    Des essentiels pour sublimer votre routine beauté.
+                </p>
+
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card"
+                    data-product-id="serum"
+                    data-name="Sérum éclat"
+                    data-price="12500"
+                    data-category="soins">
+
+                    <div class="product-image">
+                        <img src="images/serum-visage.png"
+                            alt="Sérum éclat">
+
+                        <span class="product-tag">Best-seller</span>
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">SOINS</p>
+                        <h3>Sérum éclat</h3>
+                        <p class="product-price">12 500 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="product-card"
+                    data-product-id="creme"
+                    data-name="Crème visage"
+                    data-price="15000"
+                    data-category="soins">
+
+                    <div class="product-image">
+                        <img src="images/creme-visage.png"
+                            alt="Crème visage">
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">SOINS</p>
+                        <h3>Crème visage</h3>
+                        <p class="product-price">15 000 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="product-card"
+                    data-product-id="nettoyant"
+                    data-name="Nettoyant visage"
+                    data-price="9500"
+                    data-category="soins">
+
+                    <div class="product-image">
+                        <img src="images/nettoyant-visage.png"
+                            alt="Nettoyant visage">
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">SOINS</p>
+                        <h3>Nettoyant visage</h3>
+                        <p class="product-price">9 500 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BANNIÈRE BEAUTÉ -->
+        <section class="beauty-banner">
+
+            <img src="images/campagne-diversite.png"
+                alt="Campagne beauté ELORA BEAUTY">
+
+            <div class="beauty-banner-content">
+
+                <p class="section-eyebrow">
+                    LA BEAUTÉ N'A PAS DE FRONTIÈRES
+                </p>
+
+                <h2>
+                    Chaque beauté est unique.
+                </h2>
+
+                <p>
+                    Célébrons toutes les carnations,
+                    toutes les personnalités et toutes les femmes.
+                </p>
+
+                <a href="#collection" class="secondary-button">
+                    Explorer nos collections
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION MAQUILLAGE -->
+        <section class="products-section" id="maquillage">
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    L'EXPRESSION DE SOI
+                </p>
+
+                <h2>Votre beauté, vos règles.</h2>
+
+                <p>
+                    Des indispensables pour exprimer votre style.
+                </p>
+
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card"
+                    data-product-id="rouge"
+                    data-name="Rouge à lèvres"
+                    data-price="8500"
+                    data-category="maquillage">
+
+                    <div class="product-image">
+                        <img src="images/rouge-a-levres.png"
+                            alt="Rouge à lèvres">
+
+                        <span class="product-tag">Nouveau</span>
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">MAQUILLAGE</p>
+                        <h3>Rouge à lèvres</h3>
+                        <p class="product-price">8 500 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="product-card"
+                    data-product-id="fond-teint"
+                    data-name="Fond de teint"
+                    data-price="14000"
+                    data-category="maquillage">
+
+                    <div class="product-image">
+                        <img src="images/fonds-de-teint.png"
+                            alt="Collection de fonds de teint">
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">MAQUILLAGE</p>
+                        <h3>Fond de teint</h3>
+                        <p class="product-price">14 000 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="product-card"
+                    data-product-id="palette"
+                    data-name="Palette yeux"
+                    data-price="11000"
+                    data-category="maquillage">
+
+                    <div class="product-image">
+                        <img src="images/palette-yeux.png"
+                            alt="Palette de maquillage pour les yeux">
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">MAQUILLAGE</p>
+                        <h3>Palette yeux</h3>
+                        <p class="product-price">11 000 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION PARFUMS -->
+        <section class="products-section" id="parfums">
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    L'ÉLÉGANCE EN FLACON
+                </p>
+
+                <h2>Une signature inoubliable.</h2>
+
+                <p>
+                    Découvrez des parfums qui racontent une histoire.
+                </p>
+
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card"
+                    data-product-id="signature"
+                    data-name="Parfum Signature"
+                    data-price="25000"
+                    data-category="parfums">
+
+                    <div class="product-image">
+                        <img src="images/parfum-signature.png"
+                            alt="Parfum Signature">
+
+                        <span class="product-tag">Coup de cœur</span>
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">PARFUMS</p>
+                        <h3>Parfum Signature</h3>
+                        <p class="product-price">25 000 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="product-card"
+                    data-product-id="parfum-detail"
+                    data-name="Parfum Élégance"
+                    data-price="22000"
+                    data-category="parfums">
+
+                    <div class="product-image">
+                        <img src="images/parfum-detail.png"
+                            alt="Parfum Élégance">
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">PARFUMS</p>
+                        <h3>Parfum Élégance</h3>
+                        <p class="product-price">22 000 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="product-card"
+                    data-product-id="coffret"
+                    data-name="Coffret parfum"
+                    data-price="30000"
+                    data-category="parfums">
+
+                    <div class="product-image">
+                        <img src="images/coffret-parfum.png"
+                            alt="Coffret parfum">
+
+                        <button class="favorite-button"
+                            type="button"
+                            aria-label="Ajouter aux favoris">
+                            ♡
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+                        <p class="product-category">PARFUMS</p>
+                        <h3>Coffret parfum</h3>
+                        <p class="product-price">30 000 F CFA</p>
+
+                        <button class="add-to-cart"
+                            type="button">
+                            Ajouter au panier
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOUVEAUTÉS -->
+        <section class="new-arrivals" id="nouveautes">
+
+            <div class="new-arrivals-image">
+                <img src="images/ambiance-beaute.png"
+                    alt="Les nouveautés ELORA BEAUTY">
+            </div>
+
+            <div class="new-arrivals-content">
+
+                <p class="section-eyebrow">
+                    À DÉCOUVRIR
+                </p>
+
+                <h2>
+                    La nouveauté
+                    <span>vous attend.</span>
+                </h2>
+
+                <p>
+                    Explorez notre univers et trouvez
+                    vos nouveaux essentiels beauté.
+                </p>
+
+                <a href="#collection" class="primary-button">
+                    Découvrir
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- VALEURS DE LA MARQUE -->
+        <section class="brand-values">
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    L'ESPRIT ELORA BEAUTY
+                </p>
+
+                <h2>Plus qu'une routine, un art de vivre.</h2>
+
+            </div>
+
+            <div class="values-grid">
+
+                <div class="value-card">
+                    <span class="value-icon">✧</span>
+                    <h3>Élégance</h3>
+                    <p>
+                        Un univers raffiné jusque dans les détails.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">♡</span>
+                    <h3>Inclusivité</h3>
+                    <p>
+                        La beauté mérite d'être célébrée dans toute sa diversité.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <span class="value-icon">✦</span>
+                    <h3>Inspiration</h3>
+                    <p>
+                        Des découvertes pour exprimer votre personnalité.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSCRIPTION À LA NEWSLETTER -->
+        <section class="newsletter-section">
+
+            <div class="newsletter-content">
+
+                <p class="section-eyebrow">
+                    RESTONS EN CONTACT
+                </p>
+
+                <h2>
+                    Entrez dans l'univers ELORA.
+                </h2>
+
+                <p>
+                    Recevez nos nouveautés et nos inspirations beauté.
+                </p>
+
+                <form class="newsletter-form" id="newsletter-form">
+
+                    <input
+                        type="email"
+                        id="newsletter-email"
+                        placeholder="Votre adresse e-mail"
+                        required>
+
+                    <button type="submit">
+                        S'inscrire
+                    </button>
+
+                </form>
+
+                <p class="newsletter-message"
+                    id="newsletter-message"
+                    aria-live="polite">
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- PANNEAU PANIER -->
+    <div class="panel-backdrop" id="panel-backdrop"></div>
+
+    <aside class="side-panel" id="cart-panel"
+        aria-label="Mon panier"
+        aria-hidden="true">
+
+        <div class="panel-header">
+
+            <h2>Mon panier</h2>
+
+            <button type="button"
+                class="panel-close"
+                id="cart-close"
+                aria-label="Fermer">
+                ×
+            </button>
+
+        </div>
+
+        <div class="panel-content" id="cart-items">
+
+            <p class="empty-message">
+                Votre panier est encore vide.
+            </p>
+
+        </div>
+
+        <div class="cart-summary">
+
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">0 F CFA</strong>
+            </div>
+
+            <button type="button"
+                class="checkout-button"
+                id="checkout-button">
+                Continuer
+            </button>
+
+            <p>
+                Démonstration : aucun paiement réel n'est effectué.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- PANNEAU FAVORIS -->
+    <aside class="side-panel" id="favorites-panel"
+        aria-label="Mes favoris"
+        aria-hidden="true">
+
+        <div class="panel-header">
+
+            <h2>Mes favoris</h2>
+
+            <button type="button"
+                class="panel-close"
+                id="favorites-close"
+                aria-label="Fermer">
+                ×
+            </button>
+
+        </div>
+
+        <div class="panel-content" id="favorites-items">
+
+            <p class="empty-message">
+                Vous n'avez pas encore de favoris.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MESSAGE DE NOTIFICATION -->
+    <div class="toast-message"
+        id="toast-message"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- PIED DE PAGE -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#accueil" class="footer-logo">
+                    ELORA <span>BEAUTY</span>
+                </a>
+
+                <p>
+                    Révélez votre élégance.
+                </p>
+
+                <p>
+                    Un univers de beauté, de soin et de raffinement.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Découvrir</h3>
+
+                <a href="#accueil">Accueil</a>
+                <a href="#soins">Soins</a>
+                <a href="#maquillage">Maquillage</a>
+                <a href="#parfums">Parfums</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Notre univers</h3>
+
+                <a href="#collection">Nos collections</a>
+                <a href="#nouveautes">Nouveautés</a>
+                <a href="#accueil">Notre marque</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Informations</h3>
+
+                <a href="mailto:contact@elorabeauty.com">
+                    Nous contacter
+                </a>
+
+                <a href="#newsletter-form">
+                    Newsletter
+                </a>
+
+                <a href="#accueil">
+                    Retour en haut
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 ELORA BEAUTY. Tous droits réservés.
+            </p>
+
+            <p>
+                Révélez votre élégance.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
